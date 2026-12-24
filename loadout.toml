@@ -1,0 +1,23 @@
+# missile-sim player configuration
+# Relative module paths resolve against this file's directory; `~` expands to
+# your home directory.
+[mission]
+tier = "EASY"          # EASY (3), INTERMEDIATE (5), HARD (8), CUSTOM (11)
+seed = 8492            # Deterministic seed for target, wind, terrain, decoys
+
+[loadout]
+# Uncomment and edit to replace stock modules. Unassigned slots on EASY and
+# INTERMEDIATE fall back to built-in stock modules. On HARD/CUSTOM every slot
+# must be assigned a path, an explicit `"stock"` marker, or a table:
+#   guidance = { path = "examples/cpp/guidance_cpp", build_cmd = "g++ -O2 -std=c++17 -o guidance_cpp guidance.cpp" }
+# An implicit `<path>.build` executable is also run before launch.
+#
+# nav        = "examples/python/nav.py"
+# guidance   = "examples/python/guidance.py"
+# autopilot  = "examples/python/autopilot.py"
+# clock      = "examples/python/timer.py"
+# propulsion = "examples/python/propulsion.py"
+# ins_filter = "examples/python/nav.py"
+# seeker     = "stock"
+# altimeter  = "stock"
+# air_data   = "stock"

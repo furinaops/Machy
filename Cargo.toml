@@ -1,0 +1,18 @@
+[package]
+name = "missile-sim"
+version = "0.1.0"
+edition = "2021"
+authors = ["missile-sim contributors"]
+description = "Tactical supersonic missile avionics and flight simulator TUI"
+license = "MIT"
+readme = "README.md"
+
+[dependencies]
+ratatui = "0.30"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+[profile.release]
+opt-level = 2
+lto = "thin"
