@@ -756,6 +756,7 @@ Machy/
   LICENSE                    MIT license
   README.md                  This guide
   SPEC.md                    Project specification
+  PHYSICS.md                 Physics engine equations, constants and models
   loadout.toml               Default player configuration
   assets/
     gifs/                    README demo recording (mach.gif)
