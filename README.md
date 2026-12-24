@@ -18,9 +18,6 @@ whatever interpreters or compilers your player modules use.
 
 ![Machy console screenshot](assets/Screenshots/workspace-1-terminal.png)
 
-A stock EASY flight in the interactive console, trimmed from 10s to 35s and
-scaled to 800x600, followed by a still of the launch-ready console.
-
 ---
 
 ## 1. Requirements
