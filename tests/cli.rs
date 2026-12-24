@@ -1,7 +1,7 @@
 use std::process::Command;
 
 fn binary() -> &'static str {
-    env!("CARGO_BIN_EXE_missile-sim")
+    env!("CARGO_BIN_EXE_machy")
 }
 
 #[test]
@@ -15,7 +15,7 @@ fn help_and_version_exit_cleanly() {
 
     let version = Command::new(binary()).arg("--version").output().unwrap();
     assert!(version.status.success());
-    assert!(String::from_utf8_lossy(&version.stdout).contains("missile-sim"));
+    assert!(String::from_utf8_lossy(&version.stdout).contains("Machy"));
 }
 
 #[test]

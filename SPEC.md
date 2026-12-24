@@ -15,7 +15,7 @@ Players write standalone software modules in **any programming language** (Pytho
 
 ### Directory Structure
 ```text
-missile-sim/
+Machy/
 ├── Cargo.toml
 ├── SPEC.md
 ├── loadout.toml                 # Default player module path mapping

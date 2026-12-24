@@ -1,4 +1,4 @@
-# missile-sim
+# Machy
 
 A single-binary tactical supersonic missile avionics and flight simulator for
 the terminal, written in Rust. The simulator runs a fixed 100 Hz flight model
@@ -14,9 +14,9 @@ whatever interpreters or compilers your player modules use.
 
 ## Demo
 
-![missile-sim interactive console demo](assets/gifs/mach.gif)
+![Machy interactive console demo](assets/gifs/mach.gif)
 
-![missile-sim console screenshot](assets/Screenshots/workspace-1-terminal.png)
+![Machy console screenshot](assets/Screenshots/workspace-1-terminal.png)
 
 A stock EASY flight in the interactive console, trimmed from 10s to 35s and
 scaled to 800x600, followed by a still of the launch-ready console.
@@ -51,14 +51,14 @@ cargo --version
 From the project root:
 
 ```sh
-cd missile-sim
+cd Machy
 cargo build --release
 ```
 
 The binary is written to:
 
 ```sh
-target/release/missile-sim
+target/release/machy
 ```
 
 For development you can use `cargo run -- ...` instead of invoking the binary
@@ -84,14 +84,14 @@ simulation at full speed without the TUI, prints the event log, the debrief
 scorecard and a metrics line, then exits.
 
 ```sh
-./target/release/missile-sim --headless --config /dev/null --seed 8492
+./target/release/machy --headless --config /dev/null --seed 8492
 ```
 
 With the default `loadout.toml` in the project root, this command is
 equivalent:
 
 ```sh
-./target/release/missile-sim --headless
+./target/release/machy --headless
 ```
 
 Expected result: the built-in stock modules fly an EASY mission, stage the
@@ -101,7 +101,7 @@ code `0`.
 To open the interactive console:
 
 ```sh
-./target/release/missile-sim
+./target/release/machy
 ```
 
 The console starts in `READY` state with the mission generated from the seed in
@@ -200,7 +200,7 @@ The same scorecard is printed by headless mode.
 ## 5. Command-line interface
 
 ```text
-missile-sim [OPTIONS]
+machy [OPTIONS]
 
 Options:
   --config <PATH>    Load loadout.toml from PATH (default: ./loadout.toml)
@@ -230,13 +230,13 @@ Examples:
 
 ```sh
 # Deterministic stock EASY flight
-./target/release/missile-sim --headless --stock --tier EASY --seed 8492
+./target/release/machy --headless --stock --tier EASY --seed 8492
 
 # Stock HARD flight with a specific mission seed
-./target/release/missile-sim --headless --stock --tier HARD --seed 8492
+./target/release/machy --headless --stock --tier HARD --seed 8492
 
 # Custom configuration and 60 km target range
-./target/release/missile-sim --config ./my-loadout.toml --range 60000
+./target/release/machy --config ./my-loadout.toml --range 60000
 ```
 
 Headless exit codes:
@@ -659,13 +659,13 @@ autopilot = "examples/python/autopilot.py"
 Run:
 
 ```sh
-./target/release/missile-sim --config examples-python.toml
+./target/release/machy --config examples-python.toml
 ```
 
 Press `Space` to launch and `Q` to quit. In headless mode:
 
 ```sh
-./target/release/missile-sim --headless --config examples-python.toml
+./target/release/machy --headless --config examples-python.toml
 ```
 
 ### Python CUSTOM clock
@@ -750,7 +750,7 @@ Common pitfalls:
 ## 13. Project layout
 
 ```text
-missile-sim/
+Machy/
   Cargo.toml                 Rust package manifest and dependencies
   Cargo.lock                 Locked dependency versions
   LICENSE                    MIT license
@@ -818,10 +818,10 @@ cargo build --release
 Run a deterministic headless flight for each tier with stock modules:
 
 ```sh
-./target/release/missile-sim --headless --stock --tier EASY --seed 8492
-./target/release/missile-sim --headless --stock --tier INTERMEDIATE --seed 8492
-./target/release/missile-sim --headless --stock --tier HARD --seed 8492
-./target/release/missile-sim --headless --stock --tier CUSTOM --seed 8492
+./target/release/machy --headless --stock --tier EASY --seed 8492
+./target/release/machy --headless --stock --tier INTERMEDIATE --seed 8492
+./target/release/machy --headless --stock --tier HARD --seed 8492
+./target/release/machy --headless --stock --tier CUSTOM --seed 8492
 ```
 
 The test suite covers the full stock flight, external IPC failure modes,

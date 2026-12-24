@@ -5,11 +5,11 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::thread;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use missile_sim::bus::ModuleStatus;
-use missile_sim::config::Config;
-use missile_sim::model::{FlightStatus, Phase, Slot, Tier};
-use missile_sim::sim::{LogKind, Simulation};
-use missile_sim::tui::{self, UiState};
+use machy::bus::ModuleStatus;
+use machy::config::Config;
+use machy::model::{FlightStatus, Phase, Slot, Tier};
+use machy::sim::{LogKind, Simulation};
+use machy::tui::{self, UiState};
 use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
@@ -27,7 +27,7 @@ impl TempDir {
             .unwrap()
             .as_nanos();
         path.push(format!(
-            "missile-sim-{name}-{}-{}-{}",
+            "machy-{name}-{}-{}-{}",
             std::process::id(),
             COUNTER.fetch_add(1, Ordering::Relaxed),
             nanos

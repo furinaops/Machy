@@ -282,8 +282,7 @@ guidance = "stock"
 
     #[test]
     fn missing_generated_module_is_allowed_with_build_hook() {
-        let dir =
-            std::env::temp_dir().join(format!("missile-sim-config-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("machy-config-test-{}", std::process::id()));
         let _ = std::fs::create_dir_all(&dir);
         let text = r#"
 [loadout]

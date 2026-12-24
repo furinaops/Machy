@@ -1,6 +1,6 @@
-use missile_sim::config::Config;
-use missile_sim::model::{FlightStatus, Phase, Tier};
-use missile_sim::sim::Simulation;
+use machy::config::Config;
+use machy::model::{FlightStatus, Phase, Tier};
+use machy::sim::Simulation;
 
 #[test]
 fn stock_missile_easy_40km() {

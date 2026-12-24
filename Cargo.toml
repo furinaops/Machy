@@ -1,8 +1,8 @@
 [package]
-name = "missile-sim"
+name = "machy"
 version = "0.1.0"
 edition = "2021"
-authors = ["missile-sim contributors"]
+authors = ["Machy contributors"]
 description = "Tactical supersonic missile avionics and flight simulator TUI"
 license = "MIT"
 readme = "README.md"

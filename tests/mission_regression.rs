@@ -1,6 +1,6 @@
-use missile_sim::config::Config;
-use missile_sim::model::{FlightStatus, Tier};
-use missile_sim::sim::Simulation;
+use machy::config::Config;
+use machy::model::{FlightStatus, Tier};
+use machy::sim::Simulation;
 
 fn fly(tier: Tier, seed: u64, force_stock: bool) -> Simulation {
     let mut sim = Simulation::new(Config::default(), tier, seed, force_stock).unwrap();
@@ -19,7 +19,7 @@ fn fly(tier: Tier, seed: u64, force_stock: bool) -> Simulation {
 fn stock_missions_pass_across_seeded_samples() {
     let seeds = [8492u64, 8629, 8766, 8903, 9040];
     for tier in [Tier::Easy, Tier::Intermediate, Tier::Hard, Tier::Custom] {
-        let limit = missile_sim::mission::scoring::Scorecard::cep_limit_for(tier);
+        let limit = machy::mission::scoring::Scorecard::cep_limit_for(tier);
         for seed in seeds {
             let sim = fly(tier, seed, true);
             let score = sim.score.as_ref().expect("scorecard");

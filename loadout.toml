@@ -1,4 +1,4 @@
-# missile-sim player configuration
+# Machy player configuration
 # Relative module paths resolve against this file's directory; `~` expands to
 # your home directory.
 [mission]

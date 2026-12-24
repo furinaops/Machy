@@ -1,21 +1,21 @@
-//! `missile-sim` binary: CLI argument parsing, headless runner, and the
+//! `Machy` binary: CLI argument parsing, headless runner, and the
 //! interactive ratatui event loop.
 
 use std::io::IsTerminal;
 use std::path::PathBuf;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use missile_sim::config::Config;
-use missile_sim::model::{FlightStatus, Tier};
-use missile_sim::sim::{LogKind, Simulation};
-use missile_sim::tui::{self, UiState};
+use machy::config::Config;
+use machy::model::{FlightStatus, Tier};
+use machy::sim::{LogKind, Simulation};
+use machy::tui::{self, UiState};
 use ratatui::crossterm::event::{self, Event, KeyCode, KeyEventKind, KeyModifiers};
 
 const HELP: &str = "\
-missile-sim — tactical supersonic missile avionics & flight simulator
+Machy — tactical supersonic missile avionics & flight simulator
 
 USAGE:
-    missile-sim [OPTIONS]
+    machy [OPTIONS]
 
 OPTIONS:
     --config <PATH>   Load loadout.toml from PATH (default: ./loadout.toml)
@@ -313,7 +313,7 @@ fn main() {
             return;
         }
         ParseOutcome::Version => {
-            println!("missile-sim {}", env!("CARGO_PKG_VERSION"));
+            println!("Machy {}", env!("CARGO_PKG_VERSION"));
             return;
         }
         ParseOutcome::Run(cli) => cli,
